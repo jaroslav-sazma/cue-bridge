@@ -26,8 +26,8 @@ third-party material listed below.
     different from the original version, for example with a name of its own and a bundle
     identifier other than app.cue.bridge, and must not be presented as the original.
 
-(b) Under section 7(e), this license grants no rights under trademark law to the names "Cue:",
-    "Cue: React & Act" and "Cue: Relay & Reply" or to the Cue: icon and logo.
+(b) Under section 7(e), this license grants no rights under trademark law to the names "Cue:"
+    and "Cue: Relay & Reply" or to the Cue: icon and logo.
 
 
 Bridge protocol test vectors

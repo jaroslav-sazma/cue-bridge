@@ -420,6 +420,6 @@ Cue: Relay & Reply is free software under the
 [GNU General Public License, version 3 or later](LICENSE). [NOTICE](NOTICE) adds two terms under the
 license's section 7: a changed copy you hand out has to be marked as different, for example with a
 name and a bundle identifier of its own, and the license grants no trademark rights to the names
-"Cue:", "Cue: React & Act" and "Cue: Relay & Reply" or to the Cue: icon. The bridge protocol's
-specification and test vectors are dedicated to the public domain under CC0 1.0, so anyone may
-implement the protocol on any platform under any license.
+"Cue:" and "Cue: Relay & Reply" or to the Cue: icon. The bridge protocol's specification and test
+vectors are dedicated to the public domain under CC0 1.0, so anyone may implement the protocol on
+any platform under any license.
