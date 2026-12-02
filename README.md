@@ -123,6 +123,11 @@ items, turning **Start at Login** on opens that pane, where only you can allow i
 
 ## The menu
 
+Cue: Relay & Reply comes in English and Czech: it shows Czech when Czech comes before English among
+your Mac's preferred languages, or when you set Czech for it alone under Applications (both in
+System Settings › General › Language & Region), and English otherwise. This guide quotes the
+English labels.
+
 The Cue: icon in the menu bar shows how things stand:
 
 - **A crossed-out phone:** nothing is paired.

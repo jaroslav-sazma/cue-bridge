@@ -135,11 +135,11 @@ actor BridgeServer {
     func startPairing() {
         if let ceremony, ceremony.isActive { return }
         guard host != nil else {
-            status.pairing = .failed("This Mac's hardware UUID cannot be read, so a pairing could not be bound to it.")
+            status.pairing = .failed(String(localized: "This Mac's hardware UUID cannot be read, so a pairing could not be bound to it."))
             return
         }
         guard let identity = loadIdentity() else {
-            status.pairing = .failed("The bridge identity is not available. \(status.storageError ?? "")")
+            status.pairing = .failed(String(localized: "The bridge identity is not available. \(status.storageError ?? "")"))
             return
         }
         lastPairingModeExpired = false
@@ -274,7 +274,7 @@ actor BridgeServer {
     // counting from zero again.
     private func commit(_ record: PairingRecord) {
         guard let host else {
-            status.pairing = .failed("This Mac's hardware UUID cannot be read, so a pairing could not be bound to it.")
+            status.pairing = .failed(String(localized: "This Mac's hardware UUID cannot be read, so a pairing could not be bound to it."))
             return
         }
         let fresh = SequenceState(fresh: record.kBle)
@@ -282,14 +282,14 @@ actor BridgeServer {
             try sequenceFile.save(fresh, durable: true)
         } catch {
             report(error, "Saving the sequence state")
-            status.pairing = .failed("The pairing could not be saved. \(error)")
+            status.pairing = .failed(String(localized: "The pairing could not be saved. \(String(describing: error))"))
             return
         }
         do {
             try store.savePairing(record, on: host)
         } catch {
             report(error, "Saving the pairing")
-            status.pairing = .failed("The pairing could not be saved. \(error)")
+            status.pairing = .failed(String(localized: "The pairing could not be saved. \(String(describing: error))"))
             if pairing != nil { dropUnusablePairing() }
             return
         }
@@ -334,17 +334,19 @@ actor BridgeServer {
 
     private static func describe(_ abort: PairingAbort) -> String {
         switch abort {
-        case .sent(.sasMismatch): "The codes did not match."
-        case .sent(.cancelled), .sent(.busy), .cancelledBeforeRequest: "Pairing was cancelled."
-        case .sent(.timeout): "The pairing was not completed in time."
+        case .sent(.sasMismatch): String(localized: "The codes did not match.")
+        case .sent(.cancelled), .sent(.busy), .cancelledBeforeRequest: String(localized: "Pairing was cancelled.")
+        case .sent(.timeout): String(localized: "The pairing was not completed in time.")
         case .sent(.protocolError):
-            "The phone sent something invalid, or a key other than the one it committed to. Nothing was paired."
-        case .received(.sasMismatch): "The phone reported that the codes differ."
-        case .received(.cancelled), .received(.busy): "Pairing was cancelled on the phone."
-        case .received(.timeout): "The phone timed out."
-        case .received(.protocolError): "The phone reported a protocol error."
-        case .expired: "No phone asked to pair in time."
-        case .connectionLost: "The connection to the phone was lost."
+            String(
+                localized: "The phone sent something invalid, or a key other than the one it committed to. Nothing was paired."
+            )
+        case .received(.sasMismatch): String(localized: "The phone reported that the codes differ.")
+        case .received(.cancelled), .received(.busy): String(localized: "Pairing was cancelled on the phone.")
+        case .received(.timeout): String(localized: "The phone timed out.")
+        case .received(.protocolError): String(localized: "The phone reported a protocol error.")
+        case .expired: String(localized: "No phone asked to pair in time.")
+        case .connectionLost: String(localized: "The connection to the phone was lost.")
         }
     }
 
@@ -1073,7 +1075,7 @@ actor BridgeServer {
             return
         }
         status.listener = .failed(error)
-        if ceremony?.isActive == true { failCeremony("The bridge could not start listening. \(error)") }
+        if ceremony?.isActive == true { failCeremony(String(localized: "The bridge could not start listening. \(error)")) }
     }
 
     // Spec, Discovery: `pair=1` joins `v` while pairing mode is on, so the phone finds the Mac that is
@@ -1568,9 +1570,10 @@ actor BridgeServer {
         return name
     }
 
-    private func report(_ error: any Error, _ context: String) {
-        log.error("\(context, privacy: .public) failed: \(String(describing: error), privacy: .public)")
-        status.storageError = "\(context) failed: \(error)"
+    // The log keeps the English context, the menu shows it translated.
+    private func report(_ error: any Error, _ context: LocalizedStringResource) {
+        log.error("\(context.key, privacy: .public) failed: \(String(describing: error), privacy: .public)")
+        status.storageError = String(localized: "\(String(localized: context)) failed: \(String(describing: error))")
     }
 }
 

@@ -40,8 +40,25 @@ https://github.com/jaroslav-sazma/cue-bridge.
   stop and ask the owner.
 
 ## Language
-Everything is in English, with no exception: code, identifiers, comments, UI text, commit messages,
-docs, test names and assertion messages.
+Code, identifiers, comments, commit messages, docs, test names and assertion messages are in
+English. The UI is English with a Czech translation: every user-facing string is localizable through
+`Bridge/Localizable.xcstrings` (English base, `cs`), the permission prompts through
+`Bridge/InfoPlist.xcstrings`, and every new or changed one gets its Czech translation there in the
+same change, counts with plural variations; a String Catalog with an untranslated or stale `cs`
+entry is not finished. The bundle's names and copyright — `CFBundleDisplayName` ("Cue: debug" in
+Debug), `CFBundleName`, `NSHumanReadableCopyright` — are marked `shouldTranslate: false` there:
+one catalog value would override both configurations. SwiftUI literals are localized by themselves;
+a plain `String` that reaches the UI — menu lines, notifications and their actions, pairing
+failures, error texts, also in `BridgeProtocol/` — goes through `String(localized:)`. Raw system
+output passes through untranslated, and so do the product names, "Cue:", the wording of log
+messages, `bridgectl`'s own wording and the Debug build's Bridge Debug menu; a status text
+`bridgectl` quotes, such as the storage error, comes as the menu shows it. Czech addresses the user
+formally, as the other Mac apps of the owner do, and names things as the launcher does — the bridge
+"most k Macu", a notification "notifikace", the act of pairing "párování" and the pairing it makes
+"spárování", the clipboard "schránka". macOS picks the language: Czech when it comes before English
+among the user's preferred languages, or when Czech is set for the app itself, English otherwise.
+The tests run without the app's bundle, so `BridgeProtocol/` strings come out in English there and
+the tests assert the English.
 
 ## Documentation
 `README.md` is the user documentation of the Mac app, written for someone using it, with the labels

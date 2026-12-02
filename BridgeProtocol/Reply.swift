@@ -83,7 +83,7 @@ nonisolated struct LocalNoticeText: Equatable, Sendable {
 // notice for a text the user sent from the phone. None of them ever carries clipboard text.
 nonisolated enum LocalNotices {
     static let clipboardArrived = LocalNoticeText(
-        title: "Sent from your phone", subtitle: "", body: "Press ⌘V to paste it."
+        title: String(localized: "Sent from your phone"), subtitle: "", body: String(localized: "Press ⌘V to paste it.")
     )
 
     enum ReplyFailure: Equatable, Sendable {
@@ -97,22 +97,22 @@ nonisolated enum LocalNotices {
 
     static func replyFailed(_ record: PendingReplies.Record?, _ failure: ReplyFailure) -> LocalNoticeText {
         let body = switch failure {
-        case .notConnected: "Your phone is not connected, so the reply was not sent."
-        case .notSent: "This Mac could not send the reply."
-        case .phone("gone"): "The notification is no longer on your phone."
-        case .phone("no-reply-action"): "The notification no longer accepts a reply."
-        case .phone: "Your phone could not deliver the reply."
-        case .unconfirmed: "Your phone did not confirm the reply, so it may not have been sent."
+        case .notConnected: String(localized: "Your phone is not connected, so the reply was not sent.")
+        case .notSent: String(localized: "This Mac could not send the reply.")
+        case .phone("gone"): String(localized: "The notification is no longer on your phone.")
+        case .phone("no-reply-action"): String(localized: "The notification no longer accepts a reply.")
+        case .phone: String(localized: "Your phone could not deliver the reply.")
+        case .unconfirmed: String(localized: "Your phone did not confirm the reply, so it may not have been sent.")
         }
         let subtitle = record.map { $0.title.isEmpty ? $0.appLabel : "\($0.appLabel) — \($0.title)" } ?? ""
-        let title = failure == .unconfirmed ? "Reply not confirmed" : "Reply failed"
+        let title = failure == .unconfirmed ? String(localized: "Reply not confirmed") : String(localized: "Reply failed")
         return LocalNoticeText(title: title, subtitle: subtitle, body: body)
     }
 
     static func openOnPhone(appLabel: String?) -> LocalNoticeText {
         LocalNoticeText(
-            title: appLabel.map { "Can't open \($0) here" } ?? "Can't open the app here",
-            subtitle: "", body: "Continue on your phone."
+            title: appLabel.map { String(localized: "Can't open \($0) here") } ?? String(localized: "Can't open the app here"),
+            subtitle: "", body: String(localized: "Continue on your phone.")
         )
     }
 }

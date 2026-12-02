@@ -52,14 +52,19 @@ struct BridgeMenu: View {
             .keyboardShortcut(",")
         }
         #if DEBUG
-        Section("Debug") {
-            Menu("Bridge Debug") {
-                Text("Listener: \(listenerLabel)")
-                Text("Bonjour: \(bonjourLabel)")
-                Text("Bluetooth: \(bluetoothLabel)")
-                Button("Send sync-request") { bridge.requestSync() }
-                Button("Send sync-request signal") { bridge.sendSignal(.syncRequest) }
+        // Diagnostics, like bridgectl, stay English.
+        Section {
+            Menu {
+                Text(verbatim: "Listener: \(listenerLabel)")
+                Text(verbatim: "Bonjour: \(bonjourLabel)")
+                Text(verbatim: "Bluetooth: \(bluetoothLabel)")
+                Button { bridge.requestSync() } label: { Text(verbatim: "Send sync-request") }
+                Button { bridge.sendSignal(.syncRequest) } label: { Text(verbatim: "Send sync-request signal") }
+            } label: {
+                Text(verbatim: "Bridge Debug")
             }
+        } header: {
+            Text(verbatim: "Debug")
         }
         #endif
         Section {
@@ -77,9 +82,11 @@ struct BridgeMenu: View {
 
     private var connectionLabel: String {
         switch bridge.status.connection {
-        case .none: bridge.status.phoneNearby ? "Phone nearby (Bluetooth)" : "Phone not connected"
-        case .pairing: "Pairing in progress"
-        case .session: "Phone connected"
+        case .none:
+            bridge.status.phoneNearby
+                ? String(localized: "Phone nearby (Bluetooth)") : String(localized: "Phone not connected")
+        case .pairing: String(localized: "Pairing in progress")
+        case .session: String(localized: "Phone connected")
         }
     }
 

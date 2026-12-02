@@ -38,7 +38,7 @@ private struct MenuBarLabel: View {
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
-        Label("Cue:", systemImage: bridge.menuBar.symbol)
+        Label { Text(verbatim: "Cue:") } icon: { Image(systemName: bridge.menuBar.symbol) }
             .accessibilityValue(menuBarValue)
             .onChange(of: bridge.clicks.settingsRequests) {
                 openSettings()
@@ -48,10 +48,10 @@ private struct MenuBarLabel: View {
 
     private var menuBarValue: String {
         switch bridge.menuBar {
-        case .notPaired: "Not paired"
-        case .idle: "Phone not connected"
-        case .connected: "Phone connected"
-        case .problem: "Needs attention"
+        case .notPaired: String(localized: "Not paired")
+        case .idle: String(localized: "Phone not connected")
+        case .connected: String(localized: "Phone connected")
+        case .problem: String(localized: "Needs attention")
         }
     }
 }

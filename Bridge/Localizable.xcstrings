@@ -1,0 +1,1427 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (Not Found)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (nenalezeno)"
+          }
+        }
+      }
+    },
+    "%@ failed: %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ se nezdařilo: %2$@"
+          }
+        }
+      }
+    },
+    "%lld minutes" : {
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuty"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuty"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minuta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minut"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld seconds" : {
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sekundy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sekundy"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sekunda"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sekund"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld second"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "000 000" : {
+      "shouldTranslate" : false
+    },
+    "About Cue:" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aplikaci Cue:"
+          }
+        }
+      }
+    },
+    "All Other Apps" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechny ostatní aplikace"
+          }
+        }
+      }
+    },
+    "Apps appear here as their notifications arrive." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikace se tu objeví, jakmile od nich dorazí notifikace."
+          }
+        }
+      }
+    },
+    "Bluetooth access is not allowed" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přístup k Bluetooth není povolený"
+          }
+        }
+      }
+    },
+    "Bluetooth is not supported" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth není podporované"
+          }
+        }
+      }
+    },
+    "Bluetooth is not working" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth nefunguje"
+          }
+        }
+      }
+    },
+    "Bluetooth is off" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth je vypnuté"
+          }
+        }
+      }
+    },
+    "Browser profiles are listed by folder. A browser shows a profile's folder at the end of Profile Path on its version page, such as chrome://version." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profily prohlížečů jsou uvedené podle složky. Prohlížeč ukazuje složku profilu na konci položky Cesta k profilu na stránce o své verzi, třeba chrome://version."
+          }
+        }
+      }
+    },
+    "Can't open %@ here" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tady nejde otevřít"
+          }
+        }
+      }
+    },
+    "Can't open the app here" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikaci tady nejde otevřít"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušit"
+          }
+        }
+      }
+    },
+    "Check Every" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interval kontroly"
+          }
+        }
+      }
+    },
+    "Check Notification Center Periodically" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pravidelně kontrolovat Oznamovací centrum"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat"
+          }
+        }
+      }
+    },
+    "Choose App for %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat aplikaci pro %@"
+          }
+        }
+      }
+    },
+    "Choose the Mac app to open when you click a notification from %@." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte aplikaci pro Mac, která se otevře po kliknutí na notifikaci z aplikace %@."
+          }
+        }
+      }
+    },
+    "Choose the Mac app to open when you click a notification from any other app." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte aplikaci pro Mac, která se otevře po kliknutí na notifikaci z jakékoli jiné aplikace."
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat…"
+          }
+        }
+      }
+    },
+    "Clicking a notification here opens what you choose for its app and closes the notification on your phone. A click that shows the reminder leaves it on your phone." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknutí na notifikaci tady otevře, co pro její aplikaci zvolíte, a notifikaci v telefonu zavře. Kliknutí, které zobrazí připomínku, ji v telefonu nechá."
+          }
+        }
+      }
+    },
+    "Clipboard" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schránka"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavřít"
+          }
+        }
+      }
+    },
+    "Closing a notification here with ✕ or Clear All closes it on the phone. A closing macOS does not report is found within about %lld seconds while you use this Mac and the phone is connected." : {
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Když notifikaci tady zavřete pomocí ✕ nebo Vymazat vše, zavře se i v telefonu. Zavření, které macOS nenahlásí, se najde zhruba do %lld sekund, pokud tento Mac používáte a telefon je připojený."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Když notifikaci tady zavřete pomocí ✕ nebo Vymazat vše, zavře se i v telefonu. Zavření, které macOS nenahlásí, se najde zhruba do %lld sekundy, pokud tento Mac používáte a telefon je připojený."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Když notifikaci tady zavřete pomocí ✕ nebo Vymazat vše, zavře se i v telefonu. Zavření, které macOS nenahlásí, se najde zhruba do %lld sekundy, pokud tento Mac používáte a telefon je připojený."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Když notifikaci tady zavřete pomocí ✕ nebo Vymazat vše, zavře se i v telefonu. Zavření, které macOS nenahlásí, se najde zhruba do %lld sekund, pokud tento Mac používáte a telefon je připojený."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Closing a notification here with ✕ or Clear All closes it on the phone. A closing macOS does not report is found within about %lld second while you use this Mac and the phone is connected."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Closing a notification here with ✕ or Clear All closes it on the phone. A closing macOS does not report is found within about %lld seconds while you use this Mac and the phone is connected."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Connecting to the phone…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připojování k telefonu…"
+          }
+        }
+      }
+    },
+    "Continue on your phone." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračujte v telefonu."
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výchozí"
+          }
+        }
+      }
+    },
+    "Default Browser" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výchozí prohlížeč"
+          }
+        }
+      }
+    },
+    "Default Browser chooses the browser profile for every web link that has none of its own." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výchozí prohlížeč určuje profil prohlížeče pro každý webový odkaz, který nemá vlastní."
+          }
+        }
+      }
+    },
+    "Default opens the Mac app or the website of a common app, and otherwise does what All Other Apps does." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výchozí otevře aplikaci pro Mac nebo web známé aplikace, jinak udělá totéž co Všechny ostatní aplikace."
+          }
+        }
+      }
+    },
+    "Deliver Quietly While Phone Is in Do Not Disturb" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doručovat potichu, když je telefon v režimu Nerušit"
+          }
+        }
+      }
+    },
+    "Dismissal Sync" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronizace zavírání"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotovo"
+          }
+        }
+      }
+    },
+    "Finishing pairing…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokončování párování…"
+          }
+        }
+      }
+    },
+    "Getting ready to pair…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Příprava na párování…"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz"
+          }
+        }
+      }
+    },
+    "Link for %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz pro %@"
+          }
+        }
+      }
+    },
+    "Listening on port %@ (debug builds)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naslouchá na portu %@ (ladicí verze)"
+          }
+        }
+      }
+    },
+    "Loading the bridge identity" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načtení identity mostu"
+          }
+        }
+      }
+    },
+    "Loading the pairing" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načtení spárování"
+          }
+        }
+      }
+    },
+    "Lock After" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prodleva před zamčením"
+          }
+        }
+      }
+    },
+    "Lock When Phone Leaves" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknout, když telefon odejde"
+          }
+        }
+      }
+    },
+    "Lock this Mac when your phone leaves Bluetooth range." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamkne tento Mac, když telefon opustí dosah Bluetooth."
+          }
+        }
+      }
+    },
+    "Locks this Mac once your phone has been out of Bluetooth range for %lld minutes, once each time it leaves. Turning off Bluetooth on this Mac does not count as the phone leaving." : {
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zamkne tento Mac, jakmile je telefon %lld minuty mimo dosah Bluetooth, a to jednou při každém jeho odchodu. Vypnutí Bluetooth na tomto Macu se jako odchod telefonu nepočítá."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zamkne tento Mac, jakmile je telefon %lld minuty mimo dosah Bluetooth, a to jednou při každém jeho odchodu. Vypnutí Bluetooth na tomto Macu se jako odchod telefonu nepočítá."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zamkne tento Mac, jakmile je telefon %lld minutu mimo dosah Bluetooth, a to jednou při každém jeho odchodu. Vypnutí Bluetooth na tomto Macu se jako odchod telefonu nepočítá."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zamkne tento Mac, jakmile je telefon %lld minut mimo dosah Bluetooth, a to jednou při každém jeho odchodu. Vypnutí Bluetooth na tomto Macu se jako odchod telefonu nepočítá."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Locks this Mac once your phone has been out of Bluetooth range for %lld minute, once each time it leaves. Turning off Bluetooth on this Mac does not count as the phone leaving."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Locks this Mac once your phone has been out of Bluetooth range for %lld minutes, once each time it leaves. Turning off Bluetooth on this Mac does not count as the phone leaving."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Mirrored: %lld" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrcadlené notifikace: %lld"
+          }
+        }
+      }
+    },
+    "Needs attention" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyžaduje pozornost"
+          }
+        }
+      }
+    },
+    "No App Chosen" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Není vybraná žádná aplikace"
+          }
+        }
+      }
+    },
+    "No phone asked to pair in time." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádný telefon nepožádal o spárování včas."
+          }
+        }
+      }
+    },
+    "Not a valid link" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neplatný odkaz"
+          }
+        }
+      }
+    },
+    "Not paired" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nespárováno"
+          }
+        }
+      }
+    },
+    "Notification Click" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknutí na notifikaci"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifikace"
+          }
+        }
+      }
+    },
+    "Notifications your phone sends in Do Not Disturb, or in a mode that silences notifications such as Bedtime or Driving, go straight to Notification Center without a banner or sound." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifikace, které telefon pošle v režimu Nerušit nebo v jiném režimu, který notifikace ztiší, třeba Večerka nebo Řízení, jdou rovnou do Oznamovacího centra bez banneru a zvuku."
+          }
+        }
+      }
+    },
+    "On your phone, open Launcher settings → Scenarios → ⋮ → Mac bridge in Cue: and tap Find Mac. Keep the phone on the same Wi-Fi network as this Mac." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V telefonu otevřete v Cue: Nastavení launcheru → Scénáře → ⋮ → Most k Macu a klepněte na Najít Mac. Telefon nechte ve stejné síti Wi-Fi jako tento Mac."
+          }
+        }
+      }
+    },
+    "Open Default Link for %@ In" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kde otevřít výchozí odkaz pro %@"
+          }
+        }
+      }
+    },
+    "Open In" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prohlížeč"
+          }
+        }
+      }
+    },
+    "Open Link for %@ In" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kde otevřít odkaz pro %@"
+          }
+        }
+      }
+    },
+    "Open a Link" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít odkaz"
+          }
+        }
+      }
+    },
+    "Open an App" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřít aplikaci"
+          }
+        }
+      }
+    },
+    "Opens %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevře %@"
+          }
+        }
+      }
+    },
+    "Pair" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárovat"
+          }
+        }
+      }
+    },
+    "Pair Again…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárovat znovu…"
+          }
+        }
+      }
+    },
+    "Pair Phone" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárovat telefon"
+          }
+        }
+      }
+    },
+    "Pair Phone…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárovat telefon…"
+          }
+        }
+      }
+    },
+    "Pair again to use the bridge" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most bude fungovat po novém spárování"
+          }
+        }
+      }
+    },
+    "Paired" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárováno"
+          }
+        }
+      }
+    },
+    "Paired with phone %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárováno s telefonem %@"
+          }
+        }
+      }
+    },
+    "Pairing ended" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párování skončilo"
+          }
+        }
+      }
+    },
+    "Pairing in progress" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probíhá párování"
+          }
+        }
+      }
+    },
+    "Pairing unusable: its sequence state is lost" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárování nejde použít: ztratilo stav pořadí zpráv"
+          }
+        }
+      }
+    },
+    "Pairing was cancelled on the phone." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párování bylo zrušeno v telefonu."
+          }
+        }
+      }
+    },
+    "Pairing was cancelled." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párování bylo zrušeno."
+          }
+        }
+      }
+    },
+    "Pairing was made on another Mac — pair again" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárování vzniklo na jiném Macu — spárujte znovu"
+          }
+        }
+      }
+    },
+    "Periodic check is off: Clear All and other missed closings reach the phone only when this Mac wakes, unlocks or reconnects to the phone." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pravidelná kontrola je vypnutá: Vymazat vše a jiná zmeškaná zavření se do telefonu dostanou, až když se tento Mac probudí, odemkne nebo znovu spojí s telefonem."
+          }
+        }
+      }
+    },
+    "Phone" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon"
+          }
+        }
+      }
+    },
+    "Phone %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon %@"
+          }
+        }
+      }
+    },
+    "Phone connected" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon je připojený"
+          }
+        }
+      }
+    },
+    "Phone nearby (Bluetooth)" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon poblíž (Bluetooth)"
+          }
+        }
+      }
+    },
+    "Phone not connected" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon není připojený"
+          }
+        }
+      }
+    },
+    "Press ⌘V to paste it." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vložíte ho stisknutím ⌘V."
+          }
+        }
+      }
+    },
+    "Quit Cue:" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukončit Cue:"
+          }
+        }
+      }
+    },
+    "Reply" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpovědět"
+          }
+        }
+      }
+    },
+    "Reply failed" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď se nezdařila"
+          }
+        }
+      }
+    },
+    "Reply not confirmed" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpověď není potvrzená"
+          }
+        }
+      }
+    },
+    "Reply on your phone" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpovědět přes telefon"
+          }
+        }
+      }
+    },
+    "Same as All Other Apps" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stejně jako Všechny ostatní aplikace"
+          }
+        }
+      }
+    },
+    "Saving the pairing" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložení spárování"
+          }
+        }
+      }
+    },
+    "Saving the sequence state" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložení stavu pořadí zpráv"
+          }
+        }
+      }
+    },
+    "Screen Lock" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zámek obrazovky"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odeslat"
+          }
+        }
+      }
+    },
+    "Send Clipboard to Phone" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posílat schránku do telefonu"
+          }
+        }
+      }
+    },
+    "Sent from your phone" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text z telefonu"
+          }
+        }
+      }
+    },
+    "Set Click Action…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavit akci kliknutí…"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavení…"
+          }
+        }
+      }
+    },
+    "Show Reminder" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit připomínku"
+          }
+        }
+      }
+    },
+    "Shows a reminder" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazí připomínku"
+          }
+        }
+      }
+    },
+    "Start at Login" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spouštět po přihlášení"
+          }
+        }
+      }
+    },
+    "System Default" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výchozí v systému"
+          }
+        }
+      }
+    },
+    "That is not the code on the phone. Check the digits and type them again." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To není kód z telefonu. Zkontrolujte číslice a zadejte je znovu."
+          }
+        }
+      }
+    },
+    "The bridge could not start listening. %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most nemůže začít naslouchat. %@"
+          }
+        }
+      }
+    },
+    "The bridge identity is not available. %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identita mostu není k dispozici. %@"
+          }
+        }
+      }
+    },
+    "The codes did not match." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódy se neshodovaly."
+          }
+        }
+      }
+    },
+    "The connection to the phone was lost." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spojení s telefonem se přerušilo."
+          }
+        }
+      }
+    },
+    "The notification is no longer on your phone." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifikace už v telefonu není."
+          }
+        }
+      }
+    },
+    "The notification no longer accepts a reply." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na notifikaci už nejde odpovědět."
+          }
+        }
+      }
+    },
+    "The pairing could not be saved. %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spárování se nepodařilo uložit. %@"
+          }
+        }
+      }
+    },
+    "The pairing was not completed in time." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párování se nedokončilo včas."
+          }
+        }
+      }
+    },
+    "The phone reported a protocol error." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon hlásí chybu protokolu."
+          }
+        }
+      }
+    },
+    "The phone reported that the codes differ." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon hlásí, že se kódy liší."
+          }
+        }
+      }
+    },
+    "The phone sent something invalid, or a key other than the one it committed to. Nothing was paired." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon poslal něco neplatného nebo jiný klíč, než ke kterému se zavázal. Nic se nespárovalo."
+          }
+        }
+      }
+    },
+    "The phone timed out." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonu vypršel čas."
+          }
+        }
+      }
+    },
+    "This Mac could not send the reply." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento Mac nedokázal odpověď odeslat."
+          }
+        }
+      }
+    },
+    "This Mac's certificate: %@" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikát tohoto Macu: %@"
+          }
+        }
+      }
+    },
+    "This Mac's hardware UUID cannot be read, so a pairing could not be bound to it." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UUID hardwaru tohoto Macu nelze přečíst, spárování k němu proto nelze vázat."
+          }
+        }
+      }
+    },
+    "This version of macOS does not let Cue: lock the screen, so this Mac cannot lock when your phone leaves. The phone can still see whether it is locked." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tato verze macOS nedovolí aplikaci Cue: zamknout obrazovku, takže se tento Mac po odchodu telefonu zamknout nemůže. Telefon ale dál vidí, jestli je Mac zamčený."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkusit znovu"
+          }
+        }
+      }
+    },
+    "Type the code your phone shows:" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadejte kód, který ukazuje telefon:"
+          }
+        }
+      }
+    },
+    "Unpair" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpárovat"
+          }
+        }
+      }
+    },
+    "Unpairing" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpárování"
+          }
+        }
+      }
+    },
+    "Waiting for the phone, ends in" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čekání na telefon skončí za"
+          }
+        }
+      }
+    },
+    "Your phone could not deliver the reply." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon nedokázal odpověď doručit."
+          }
+        }
+      }
+    },
+    "Your phone did not confirm the reply, so it may not have been sent." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon odpověď nepotvrdil, takže možná nebyla odeslána."
+          }
+        }
+      }
+    },
+    "Your phone is not connected, so the reply was not sent." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon není připojený, takže se odpověď neodeslala."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

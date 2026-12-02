@@ -21,7 +21,10 @@ struct ClickSettingsSection: View {
                 let pkg = seen.app.pkg
                 let byDefault = installed.map { clicks.byDefault(pkg, installed: $0.contains) }
                 ClickActionRow(
-                    title: seen.app.displayName, source: seen.app.displayName,
+                    title: seen.app.displayName,
+                    chooseMessage: String(
+                        localized: "Choose the Mac app to open when you click a notification from \(seen.app.displayName)."
+                    ),
                     action: Binding(get: { clicks.routes.perApp[pkg] }, set: { clicks.set($0, for: pkg) }),
                     offersDefault: true, defaultCaption: byDefault.map(Self.caption),
                     defaultTakesBrowser: byDefault?.takesBrowserProfile == true, browsers: browsers,
@@ -38,7 +41,10 @@ struct ClickSettingsSection: View {
                 .id(pkg)
             }
             ClickActionRow(
-                title: "All Other Apps", source: "any other app",
+                title: String(localized: "All Other Apps"),
+                chooseMessage: String(
+                    localized: "Choose the Mac app to open when you click a notification from any other app."
+                ),
                 action: Binding(get: { clicks.routes.fallback }, set: { clicks.setFallback($0) }),
                 offersDefault: false, defaultCaption: nil, defaultTakesBrowser: false, browsers: browsers,
                 drafts: drafts, draftKey: nil
@@ -88,10 +94,10 @@ struct ClickSettingsSection: View {
 
     private static func caption(_ byDefault: DefaultClick) -> String {
         switch byDefault {
-        case .library(.launchApp(_, let name)): "Opens \(name)"
-        case .library(.openLink(let url, _)): "Opens \(URLComponents(string: url)?.host ?? url)"
-        case .fallback: "Same as All Other Apps"
-        case .library(.showReminder), .library(.libraryDefault), .reminder: "Shows a reminder"
+        case .library(.launchApp(_, let name)): String(localized: "Opens \(name)")
+        case .library(.openLink(let url, _)): String(localized: "Opens \(URLComponents(string: url)?.host ?? url)")
+        case .fallback: String(localized: "Same as All Other Apps")
+        case .library(.showReminder), .library(.libraryDefault), .reminder: String(localized: "Shows a reminder")
         }
     }
 }
@@ -151,7 +157,7 @@ private struct PhoneAppIcon: View {
 
 private struct ClickActionRow<Icon: View>: View {
     let title: String
-    let source: String
+    let chooseMessage: String
     // Only an app's own row offers Default, which stores nil, or .libraryDefault with a profile; there
     // Show Reminder, and a link or an app not chosen yet, store .showReminder instead, while on All
     // Other Apps they store nil.
@@ -175,12 +181,12 @@ private struct ClickActionRow<Icon: View>: View {
     @FocusState private var linkFocused: Bool
 
     init(
-        title: String, source: String, action: Binding<ClickAction?>, offersDefault: Bool, defaultCaption: String?,
+        title: String, chooseMessage: String, action: Binding<ClickAction?>, offersDefault: Bool, defaultCaption: String?,
         defaultTakesBrowser: Bool, browsers: [BrowserProfile]?, drafts: ClickDrafts, draftKey: String?,
         @ViewBuilder icon: () -> Icon
     ) {
         self.title = title
-        self.source = source
+        self.chooseMessage = chooseMessage
         self.offersDefault = offersDefault
         self.defaultCaption = defaultCaption
         self.defaultTakesBrowser = defaultTakesBrowser
@@ -242,7 +248,7 @@ private struct ClickActionRow<Icon: View>: View {
                 EmptyView()
             case .link:
                 VStack(alignment: .leading, spacing: 2) {
-                    TextField("Link", text: $link, prompt: Text("https://example.com"))
+                    TextField("Link", text: $link, prompt: Text(verbatim: "https://example.com"))
                         .labelsHidden()
                         .accessibilityLabel("Link for \(title)")
                         .focused($linkFocused)
@@ -259,7 +265,7 @@ private struct ClickActionRow<Icon: View>: View {
                 }
             case .app:
                 HStack {
-                    Text(app?.name ?? "No App Chosen")
+                    Text(app?.name ?? String(localized: "No App Chosen"))
                         .foregroundStyle(app == nil ? .secondary : .primary)
                         .lineLimit(1)
                     Spacer()
@@ -286,7 +292,7 @@ private struct ClickActionRow<Icon: View>: View {
             if case .success(let url) = result { chose(url) }
         }
         .fileDialogDefaultDirectory(URL(filePath: "/Applications"))
-        .fileDialogMessage("Choose the Mac app to open when you click a notification from \(source).")
+        .fileDialogMessage(chooseMessage)
         .fileDialogConfirmationLabel("Choose")
     }
 
@@ -396,6 +402,6 @@ private struct BrowserMenu: View {
 
     private func title(_ profile: BrowserProfile) -> String {
         let name = "\(ChromiumBrowser.named(profile.bundleID)?.name ?? profile.bundleID) — \(profile.directory)"
-        return browsers?.contains(profile) == false ? "\(name) (Not Found)" : name
+        return browsers?.contains(profile) == false ? String(localized: "\(name) (Not Found)") : name
     }
 }

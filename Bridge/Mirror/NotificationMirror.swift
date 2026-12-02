@@ -126,10 +126,12 @@ actor NotificationMirror {
 
     nonisolated static func categoryDefinitions() -> Set<UNNotificationCategory> {
         let reply = UNTextInputNotificationAction(
-            identifier: replyAction, title: "Reply", options: [], textInputButtonTitle: "Send",
-            textInputPlaceholder: "Reply on your phone"
+            identifier: replyAction, title: String(localized: "Reply"), options: [],
+            textInputButtonTitle: String(localized: "Send"), textInputPlaceholder: String(localized: "Reply on your phone")
         )
-        let setClick = UNNotificationAction(identifier: setClickAction, title: "Set Click Action…", options: [.foreground])
+        let setClick = UNNotificationAction(
+            identifier: setClickAction, title: String(localized: "Set Click Action…"), options: [.foreground]
+        )
         return [
             UNNotificationCategory(identifier: category, actions: [], intentIdentifiers: [], options: [.customDismissAction]),
             UNNotificationCategory(

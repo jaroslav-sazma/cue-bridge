@@ -164,7 +164,7 @@ private struct ScreenLockSection: View {
                     selection: Binding(get: { bridge.autoLockMinutes }, set: { bridge.setAutoLockMinutes($0) })
                 ) {
                     ForEach(DepartureLock.delays, id: \.self) { minutes in
-                        Text(Self.label(minutes)).tag(minutes)
+                        Text("\(minutes) minutes").tag(minutes)
                     }
                 }
                 .disabled(!bridge.autoLock)
@@ -176,16 +176,12 @@ private struct ScreenLockSection: View {
                 if !bridge.canLockScreen {
                     Text("This version of macOS does not let Cue: lock the screen, so this Mac cannot lock when your phone leaves. The phone can still see whether it is locked.")
                 } else if bridge.autoLock {
-                    Text("Locks this Mac once your phone has been out of Bluetooth range for \(Self.label(bridge.autoLockMinutes)), once each time it leaves. Turning off Bluetooth on this Mac does not count as the phone leaving.")
+                    Text("Locks this Mac once your phone has been out of Bluetooth range for \(bridge.autoLockMinutes) minutes, once each time it leaves. Turning off Bluetooth on this Mac does not count as the phone leaving.")
                 } else {
                     Text("Lock this Mac when your phone leaves Bluetooth range.")
                 }
             }
             .foregroundStyle(.secondary)
         }
-    }
-
-    private static func label(_ minutes: Int) -> String {
-        minutes == 1 ? "1 minute" : "\(minutes) minutes"
     }
 }

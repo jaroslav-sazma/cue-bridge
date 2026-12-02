@@ -105,11 +105,11 @@ nonisolated struct BridgeStatus: Equatable, Sendable {
     var bluetoothProblem: String? {
         switch bluetooth {
         case .off, .starting, .advertising: nil
-        case .unavailable(.poweredOff): "Bluetooth is off"
-        case .unavailable(.unauthorized): "Bluetooth access is not allowed"
-        case .unavailable(.unsupported): "Bluetooth is not supported"
+        case .unavailable(.poweredOff): String(localized: "Bluetooth is off")
+        case .unavailable(.unauthorized): String(localized: "Bluetooth access is not allowed")
+        case .unavailable(.unsupported): String(localized: "Bluetooth is not supported")
         case .unavailable: nil
-        case .failed: "Bluetooth is not working"
+        case .failed: String(localized: "Bluetooth is not working")
         }
     }
 

@@ -91,8 +91,24 @@ day in the background of someone's Mac.
   is only its display name.
 - **Comments are for what the code cannot say.** A workaround, a trap or a contract that is not
   obvious gets a comment; a description of what a function does does not.
-- **English everywhere.** Code, identifiers, comments, the UI text, commit messages, documentation,
-  test names and assertion messages.
+- **English, with a Czech translation of the UI.** Code, identifiers, comments, commit messages,
+  documentation, test names and assertion messages are in English. The app's text is English with a
+  Czech translation in the String Catalogs `Bridge/Localizable.xcstrings` and, for the permission
+  prompts, `Bridge/InfoPlist.xcstrings`; every new or changed user-facing string gets its Czech
+  translation there in the same change, with plural variations wherever it counts something, and a
+  catalog with an untranslated or stale Czech entry is not finished. The bundle's names and
+  copyright are marked not to be translated in `InfoPlist.xcstrings`, since one catalog value would
+  override both the Debug and the Release name. SwiftUI localizes its literals by itself; any other
+  text that reaches the user — a line in the menu, a notification or its actions, a pairing failure,
+  an error, in `BridgeProtocol/` too — goes through `String(localized:)`. The tests run without the
+  app's bundle, so they see the English and assert it. Messages that come from the system pass
+  through as they are, and the product names, "Cue:", the log messages, `bridgectl`'s own wording
+  and the Debug build's **Bridge Debug** menu stay in English; a status text `bridgectl` quotes,
+  such as a storage error, comes as the menu shows it. The Czech addresses the user formally, as
+  macOS does, and uses the launcher's words: the bridge is the *most k Macu*, a notification a
+  *notifikace*, the clipboard the *schránka*. macOS chooses the language: Czech when Czech comes
+  before English among the user's preferred languages or is set for the app itself, English
+  otherwise.
 
 ---
 
@@ -319,7 +335,7 @@ the login item carry over without asking.
 
 | Path | Contents |
 |---|---|
-| `Bridge/` | the app: menu, settings and pairing window; the TLS listener, Bonjour, the Bluetooth peripheral and its L2CAP channel (`Transport/`); the notification mirror and click actions (`Mirror/`), with the bundled click library `ClickLibrary.json`; the clipboard (`Clipboard/`); the keychain and the stored state (`Storage/`); the `bridgectl` server (`Debug/`); the icon and the entitlements of the Release build |
+| `Bridge/` | the app: menu, settings and pairing window; the TLS listener, Bonjour, the Bluetooth peripheral and its L2CAP channel (`Transport/`); the notification mirror and click actions (`Mirror/`), with the bundled click library `ClickLibrary.json`; the clipboard (`Clipboard/`); the keychain and the stored state (`Storage/`); the `bridgectl` server (`Debug/`); the String Catalogs with the Czech translation, `Localizable.xcstrings` and `InfoPlist.xcstrings`; the icon and the entitlements of the Release build |
 | `BridgeProtocol/` | the codec, the crypto and the pure logic — pairing, link stages, transports' framing, the state-sync diff, the reconciler, clipboard and lock decisions — compiled into the app and the tests |
 | `BridgeTests/` | the Swift Testing bundle, vector tests and loopback sessions included |
 | `bridgectl/` | the debug command-line tool, a client of the server in Debug builds |
