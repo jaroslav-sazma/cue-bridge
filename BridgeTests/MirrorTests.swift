@@ -4,11 +4,11 @@ import Testing
 
 private func info(
     key: String = "0|com.example.chat|42|null|10123", title: String = "Alice", text: String = "Hi",
-    threadId: String? = "com.example.chat/alice", iconHash: String? = nil, canReply: Bool = true
+    threadId: String? = "com.example.chat/alice", iconHash: String? = nil, canReply: Bool = true, dnd: Bool? = nil
 ) -> NotificationInfo {
     NotificationInfo(
         key: key, pkg: "com.example.chat", appLabel: "Example Chat", title: title, text: text, when: 1_791_820_800_000,
-        threadId: threadId, canReply: canReply, isClearable: true, iconHash: iconHash
+        threadId: threadId, canReply: canReply, isClearable: true, iconHash: iconHash, dnd: dnd
     )
 }
 
@@ -48,6 +48,8 @@ struct MirrorTableTests {
         for entry in [
             MirrorEntry(info: info(iconHash: hash1), hasIcon: true),
             MirrorEntry(info: info(threadId: nil, iconHash: nil), hasIcon: false),
+            MirrorEntry(info: info(dnd: true), hasIcon: false),
+            MirrorEntry(info: info(dnd: false), hasIcon: false),
         ] {
             let bridged = (entry.userInfo as NSDictionary) as! [AnyHashable: Any]
             #expect(MirrorEntry(userInfo: bridged) == entry)
@@ -242,6 +244,86 @@ struct IconHoldTests {
         #expect(released.isEmpty)
         let plan = MirrorPlan.sync([chat], shown: [:], hold: hold, requested: [])
         #expect(plan.diff.added == [chat], "only a new active-set listing it brings it back")
+    }
+}
+
+@Suite("Quiet in Do Not Disturb")
+struct QuietInDndTests {
+    private let silenced = info(dnd: true)
+
+    @Test("a new notification sent in Do Not Disturb is posted quietly by a state-sync and a notif-detail")
+    func newQuiet() {
+        let sync = MirrorPlan.sync([silenced], shown: [:], hold: IconHold(), requested: [], quietInDnd: true)
+        #expect(sync.actions == [.post(silenced, alerting: false)])
+        let detail = MirrorPlan.upsert(silenced, shown: [:], hold: IconHold(), requested: [], quietInDnd: true)
+        #expect(detail.actions == [.post(silenced, alerting: false)])
+        let held = MirrorPlan.sync([info(iconHash: hash1, dnd: true)], shown: [:], hold: IconHold(), requested: [hash1], quietInDnd: true)
+        #expect(held.actions == [.hold(info(iconHash: hash1, dnd: true), alerting: false)])
+    }
+
+    @Test("with the switch off, or without the flag, a new notification alerts as before")
+    func alertsOtherwise() {
+        let off = MirrorPlan.sync([silenced], shown: [:], hold: IconHold(), requested: [], quietInDnd: false)
+        #expect(off.actions == [.post(silenced, alerting: true)])
+        let detailOff = MirrorPlan.upsert(silenced, shown: [:], hold: IconHold(), requested: [], quietInDnd: false)
+        #expect(detailOff.actions == [.post(silenced, alerting: true)])
+        for flag in [false, nil] as [Bool?] {
+            let plain = info(dnd: flag)
+            let on = MirrorPlan.sync([plain], shown: [:], hold: IconHold(), requested: [], quietInDnd: true)
+            #expect(on.actions == [.post(plain, alerting: true)])
+        }
+    }
+
+    @Test("a replacement with new text sent in Do Not Disturb is posted quietly")
+    func replacementQuiet() {
+        let old = MirrorEntry(info: info(text: "Old"), hasIcon: false)
+        let shown = [old.keyHash: old]
+        let newer = info(text: "New", dnd: true)
+        let quiet = MirrorPlan.sync([newer], shown: shown, hold: IconHold(), requested: [], quietInDnd: true)
+        #expect(quiet.actions == [.post(newer, alerting: false)])
+        let detail = MirrorPlan.upsert(newer, shown: shown, hold: IconHold(), requested: [], quietInDnd: true)
+        #expect(detail.actions == [.post(newer, alerting: false)])
+        let off = MirrorPlan.sync([newer], shown: shown, hold: IconHold(), requested: [], quietInDnd: false)
+        #expect(off.actions == [.post(newer, alerting: true)])
+    }
+
+    @Test("a held notification whose newest version came in Do Not Disturb goes out quietly")
+    func heldQuiet() {
+        var hold = IconHold()
+        hold.hold(info(iconHash: hash1), alerting: true)
+        let newer = info(text: "New", iconHash: hash1, dnd: true)
+        let plan = MirrorPlan.sync([newer], shown: [:], hold: hold, requested: [], quietInDnd: true)
+        #expect(plan.actions == [.post(newer, alerting: false)])
+        let off = MirrorPlan.sync([newer], shown: [:], hold: hold, requested: [], quietInDnd: false)
+        #expect(off.actions == [.post(newer, alerting: true)])
+    }
+
+    @Test("a held notification that only gained dnd keeps the alert it was held with")
+    func heldDndOnly() {
+        var hold = IconHold()
+        hold.hold(info(iconHash: hash1), alerting: true)
+        let plan = MirrorPlan.sync([info(iconHash: hash1, dnd: true)], shown: [:], hold: hold, requested: [], quietInDnd: true)
+        #expect(plan.actions == [.post(info(iconHash: hash1), alerting: true)])
+        let detail = MirrorPlan.upsert(info(iconHash: hash1, dnd: true), shown: [:], hold: hold, requested: [], quietInDnd: true)
+        #expect(detail.actions == [.post(info(iconHash: hash1, dnd: true), alerting: true)])
+    }
+
+    @Test("a version that differs from the mirrored one only in dnd is not new content")
+    func dndOnlyChange() {
+        let shownEntry = MirrorEntry(info: info(), hasIcon: false)
+        let shown = [shownEntry.keyHash: shownEntry]
+        for quiet in [true, false] {
+            for flag in [true, false] {
+                let sync = MirrorPlan.sync([info(dnd: flag)], shown: shown, hold: IconHold(), requested: [], quietInDnd: quiet)
+                #expect(sync.actions.isEmpty)
+                #expect(sync.diff.untouched == [shownEntry] && sync.diff.updated.isEmpty)
+                let detail = MirrorPlan.upsert(info(dnd: flag), shown: shown, hold: IconHold(), requested: [], quietInDnd: quiet)
+                #expect(detail.actions.isEmpty)
+            }
+        }
+        let silencedEntry = MirrorEntry(info: silenced, hasIcon: false)
+        let back = MirrorPlan.sync([info()], shown: [silencedEntry.keyHash: silencedEntry], hold: IconHold(), requested: [], quietInDnd: true)
+        #expect(back.actions.isEmpty, "Do Not Disturb ending re-posts nothing")
     }
 }
 

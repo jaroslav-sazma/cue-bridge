@@ -74,6 +74,7 @@ actor NotificationMirror {
         case replyDeadline
         case reconcile(ReconcilePass)
         case clipboardArrived
+        case quietInDnd(Bool)
         // Internal: what a read found gone, judged once the commands queued behind that read ran.
         case vanished([MirrorEntry], origin: String)
         case table(CheckedContinuation<[MirrorEntry], Never>)
@@ -94,17 +95,19 @@ actor NotificationMirror {
     private var hold = IconHold()
     // Re-adds a state-sync held back until the judgment of their vanished mirror.
     private var heldForJudgment: [String: NotificationInfo] = [:]
+    private var quietInDnd: Bool
     private var sessionUp = false
     private var bluetoothUp = false
     private var removals: [String: Task<Void, Never>] = [:]
     private var replyDeadline: Task<Void, Never>?
 
     init(
-        icons: IconCache, clicks: ClickStore, report: @escaping @Sendable (Report) -> Void,
+        icons: IconCache, clicks: ClickStore, quietInDnd: Bool, report: @escaping @Sendable (Report) -> Void,
         outbound: @escaping @Sendable (MirrorOutbound) async -> OutboundResult
     ) {
         self.icons = icons
         self.clicks = clicks
+        self.quietInDnd = quietInDnd
         self.report = report
         self.outbound = outbound
         let (stream, continuation) = AsyncStream.makeStream(of: Command.self)
@@ -202,6 +205,9 @@ actor NotificationMirror {
                 LocalNotices.clipboardArrived, identifier: Self.clipboardIdentifier, category: Self.clipboardCategory,
                 name: "clipboard notice"
             )
+        case .quietInDnd(let on):
+            quietInDnd = on
+            log.debug("notifications sent in Do Not Disturb \(on ? "posted quietly" : "alert as usual", privacy: .public)")
         case .vanished(let entries, let origin):
             await judgeVanished(entries, origin: origin)
         case .table(let continuation):
@@ -312,7 +318,8 @@ actor NotificationMirror {
             log.debug("state-sync: \(notifications.count - incoming.count) dismissed here, not added again")
         }
         let plan = MirrorPlan.sync(
-            incoming, shown: before, hold: hold, requested: uncached(requested), interacted: interacted, now: .now
+            incoming, shown: before, hold: hold, requested: uncached(requested), interacted: interacted,
+            quietInDnd: quietInDnd, now: .now
         )
         interacted.settle(after: plan.actions)
         interacted.retain(Set(notifications.map { Signal.keyHash(of: $0.key) }))
@@ -344,7 +351,8 @@ actor NotificationMirror {
             return
         }
         let plan = MirrorPlan.upsert(
-            info, shown: before, hold: hold, requested: uncached(requested), interacted: interacted, now: .now
+            info, shown: before, hold: hold, requested: uncached(requested), interacted: interacted,
+            quietInDnd: quietInDnd, now: .now
         )
         interacted.settle(after: plan.actions)
         if plan.diff.untouched.count == 1, hold[keyHash] == nil {

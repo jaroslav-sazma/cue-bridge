@@ -28,6 +28,17 @@ struct SettingsView: View {
                         isOn: Binding(get: { bridge.clipboardToPhone }, set: { bridge.setClipboardToPhone($0) })
                     )
                 }
+                Section {
+                    Toggle(
+                        "Deliver Quietly While Phone Is in Do Not Disturb",
+                        isOn: Binding(get: { bridge.quietInDnd }, set: { bridge.setQuietInDnd($0) })
+                    )
+                } header: {
+                    Text("Notifications")
+                } footer: {
+                    Text("Notifications your phone sends in Do Not Disturb, or in a mode that silences notifications such as Bedtime or Driving, go straight to Notification Center without a banner or sound.")
+                        .foregroundStyle(.secondary)
+                }
                 DismissalSyncSection(reconciler: bridge.reconciler)
                 ScreenLockSection(bridge: bridge)
                 ClickSettingsSection(

@@ -10,7 +10,7 @@ nonisolated struct MirrorEntry: Equatable, Sendable {
     var keyHash: String { Signal.keyHash(of: info.key) }
 }
 
-// What a mirrored notification shows. Anything else (`when`, `isClearable`) changing is not a
+// What a mirrored notification shows. Anything else (`when`, `isClearable`, `dnd`) changing is not a
 // reason to replace it, so an unchanged notification never alerts again.
 nonisolated struct RenderedContent: Equatable, Sendable {
     var appLabel: String
@@ -196,6 +196,7 @@ nonisolated extension MirrorEntry {
         if let threadId = self.info.threadId { info["threadId"] = threadId }
         if let iconHash = self.info.iconHash { info["iconHash"] = iconHash }
         if let revision = self.info.revision { info["r"] = revision }
+        if let dnd = self.info.dnd { info["dnd"] = dnd }
         return info
     }
 
@@ -215,7 +216,8 @@ nonisolated extension MirrorEntry {
             info: NotificationInfo(
                 key: key, pkg: pkg, appLabel: appLabel, title: title, text: text, when: when,
                 threadId: userInfo["threadId"] as? String, canReply: canReply, isClearable: isClearable,
-                iconHash: userInfo["iconHash"] as? String, revision: userInfo["r"] as? Int64
+                iconHash: userInfo["iconHash"] as? String, revision: userInfo["r"] as? Int64,
+                dnd: userInfo["dnd"] as? Bool
             ),
             hasIcon: hasIcon
         )
@@ -346,7 +348,7 @@ nonisolated struct MirrorPlan: Equatable, Sendable {
 
     static func sync(
         _ activeSet: [NotificationInfo], shown: [String: MirrorEntry], hold: IconHold, requested: Set<String>,
-        interacted: InteractedMemory = InteractedMemory(), now: ContinuousClock.Instant = .now
+        interacted: InteractedMemory = InteractedMemory(), quietInDnd: Bool = false, now: ContinuousClock.Instant = .now
     ) -> MirrorPlan {
         let diff = StateSyncDiff.compute(mirror: hold.overlaid(on: shown), activeSet: activeSet)
         var actions: [MirrorAction] = []
@@ -355,7 +357,10 @@ nonisolated struct MirrorPlan: Equatable, Sendable {
             if shown[hash] != nil { actions.append(.remove(keyHash: hash)) }
         }
         for info in diff.added + diff.updated.map(\.new) + diff.untouched.map(\.info) {
-            if let action = step(info, shown: shown, hold: hold, requested: requested, interacted: interacted, now: now) {
+            if let action = step(
+                info, shown: shown, hold: hold, requested: requested, interacted: interacted, quietInDnd: quietInDnd,
+                now: now
+            ) {
                 actions.append(action)
             }
         }
@@ -364,11 +369,14 @@ nonisolated struct MirrorPlan: Equatable, Sendable {
 
     static func upsert(
         _ info: NotificationInfo, shown: [String: MirrorEntry], hold: IconHold, requested: Set<String>,
-        interacted: InteractedMemory = InteractedMemory(), now: ContinuousClock.Instant = .now
+        interacted: InteractedMemory = InteractedMemory(), quietInDnd: Bool = false, now: ContinuousClock.Instant = .now
     ) -> MirrorPlan {
         let keyHash = Signal.keyHash(of: info.key)
         var actions = MirrorAction.posting(hold.all.filter { $0.keyHash != keyHash })
-        if let action = step(info, shown: shown, hold: hold, requested: requested, interacted: interacted, now: now) {
+        if let action = step(
+            info, shown: shown, hold: hold, requested: requested, interacted: interacted, quietInDnd: quietInDnd,
+            now: now
+        ) {
             actions.append(action)
         }
         return MirrorPlan(diff: StateSyncDiff.upsert(info, mirror: hold.overlaid(on: shown)), actions: actions)
@@ -376,20 +384,24 @@ nonisolated struct MirrorPlan: Equatable, Sendable {
 
     // A held notification still on the phone goes out now with its newest content, or stays held if
     // that content waits on an icon this message asked for; it never alerts less than it would have.
-    // A new one alerts unless InteractedMemory makes its re-add quiet.
+    // A new one alerts unless InteractedMemory makes its re-add quiet. With `quietInDnd` no content the
+    // phone sent in Do Not Disturb alerts; a held one whose content only gained `dnd` keeps its alert.
     private static func step(
         _ info: NotificationInfo, shown: [String: MirrorEntry], hold: IconHold, requested: Set<String>,
-        interacted: InteractedMemory, now: ContinuousClock.Instant
+        interacted: InteractedMemory, quietInDnd: Bool, now: ContinuousClock.Instant
     ) -> MirrorAction? {
         let keyHash = Signal.keyHash(of: info.key)
+        let quiet = quietInDnd && info.dnd == true
         let alerting: Bool
         if let held = hold[keyHash] {
-            alerting = held.alerting || MirrorRendering.replacementAlerts(old: held.info, new: info)
+            let renewed = RenderedContent(held.info) != RenderedContent(info)
+            alerting = renewed && quiet
+                ? false : held.alerting || MirrorRendering.replacementAlerts(old: held.info, new: info)
         } else if let old = shown[keyHash] {
             guard RenderedContent(old.info) != RenderedContent(info) else { return nil }
-            alerting = MirrorRendering.replacementAlerts(old: old.info, new: info)
+            alerting = !quiet && MirrorRendering.replacementAlerts(old: old.info, new: info)
         } else {
-            alerting = !interacted.readdIsQuiet(info, at: now)
+            alerting = !quiet && !interacted.readdIsQuiet(info, at: now)
         }
         if let iconHash = info.iconHash, requested.contains(iconHash) {
             return .hold(info, alerting: alerting)

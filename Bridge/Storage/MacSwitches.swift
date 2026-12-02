@@ -13,6 +13,16 @@ nonisolated enum MacSwitches {
         UserDefaults.standard.set(clipboardToPhone, forKey: clipboardKey)
     }
 
+    private static let quietInDndKey = "quietWhilePhoneInDoNotDisturb"
+
+    static var quietInDnd: Bool {
+        UserDefaults.standard.object(forKey: quietInDndKey) as? Bool ?? true
+    }
+
+    static func save(quietInDnd: Bool) {
+        UserDefaults.standard.set(quietInDnd, forKey: quietInDndKey)
+    }
+
     private static let autoLockKey = "lockWhenPhoneLeaves"
     private static let autoLockDelayKey = "lockWhenPhoneLeavesMinutes"
 

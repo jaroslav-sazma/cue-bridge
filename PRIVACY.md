@@ -1,6 +1,6 @@
 # Privacy Policy — Cue: Relay & Reply
 
-*Last updated: 2026-10-29. Applies to the macOS app `app.cue.bridge`, the Mac half of the Mac bridge
+*Last updated: 2026-12-02. Applies to the macOS app `app.cue.bridge`, the Mac half of the Mac bridge
 of Cue: React & Act, developed by Jaroslav Sazma ([contact](#contact)).*
 
 **Cue: Relay & Reply sends nothing to its developer or to any third party, and it never connects to
@@ -12,10 +12,11 @@ Everything it handles stays on your phone and your Mac.
 ## What crosses between the phone and the Mac
 
 From the phone, the Mac receives the notifications the phone lets through — the app's name, package
-name and icon, the title and text, the time, the conversation it belongs to and whether it can be
-answered — and the moment each one goes away; text you send with *Send to Mac*; whether the phone
-takes text copied on the Mac; whether a reply you typed reached the app; and a request to lock the
-screen each time you run *Lock the Mac* on the phone.
+name and icon, the title and text, the time, the conversation it belongs to, whether it can be
+answered and whether the phone was in Do Not Disturb when it sent it — and the moment each one goes
+away; text you send with *Send to Mac*; whether the phone takes text copied on the Mac; whether a
+reply you typed reached the app; and a request to lock the screen each time you run *Lock the Mac*
+on the phone.
 
 To the phone, the Mac sends which of those notifications you closed, or clicked to open something on
 the Mac; the replies you type; text you copy on the Mac, while both *Send Clipboard to Phone* on the
@@ -37,7 +38,8 @@ accepts no other device in the phone's place.
 - **In `~/Library/Application Support/Cue Bridge/Sequence/`:** the counters that keep each Bluetooth
   message unique. They contain no content.
 - **In Notification Center:** the phone's notifications, as the app's own — the app's name, the
-  title and text, the time, and the phone's identifiers of the notification and its app.
+  title and text, the time, the phone's identifiers of the notification and its app, and whether the
+  phone was in Do Not Disturb when it sent one.
 - **In `~/Library/Caches/app.cue.bridge/icons/`:** the icons of the apps whose notifications reached
   the Mac.
 - **In the app's preferences (`app.cue.bridge`):** its settings, what a click on each app's

@@ -12,10 +12,12 @@ nonisolated struct NotificationInfo: Codable, Equatable, Sendable {
     var isClearable: Bool
     var iconHash: String?
     var revision: Int64? = nil
+    var dnd: Bool? = nil
 
     private enum CodingKeys: String, CodingKey {
         case key, pkg, appLabel, title, text, when, threadId, canReply, isClearable, iconHash
         case revision = "r"
+        case dnd
     }
 }
 

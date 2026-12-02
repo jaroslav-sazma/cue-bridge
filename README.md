@@ -200,6 +200,19 @@ changed. While the Mac's display is asleep, what arrives in the meantime shows u
 Which notifications come over, and how one whose content the phone hides looks here, is decided on
 the phone: see [What is set on the phone](#what-is-set-on-the-phone).
 
+### While the phone is in Do Not Disturb
+
+When the phone is in Do Not Disturb, or in a mode that silences notifications such as Bedtime or
+Driving, what it sends meanwhile arrives on the Mac quietly: straight into Notification Center, with
+no banner and no sound. That holds for every notification sent then, even one that Do Not Disturb
+lets through on the phone, a message from a starred contact, say. What counts is the moment the
+phone sends a notification to the Mac, not when it came in on the phone: when the Mac wakes or the
+phone comes back into range, what the Mac catches up with arrives quietly if the phone is in Do Not
+Disturb right then, and alerts as usual if it is not. What is already on the Mac stays as it is when
+Do Not Disturb turns on or off. **Deliver Quietly While Phone Is in Do Not Disturb** in
+**Settings…**, under **Notifications**, is on until you turn it off; with it off, these
+notifications alert like any other.
+
 ### Replying
 
 A notification you can answer on the phone, a message say, has **Reply** on the Mac too. What you

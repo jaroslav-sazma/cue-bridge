@@ -8,6 +8,7 @@ final class BridgeController {
     private(set) var status = BridgeStatus()
     private(set) var menuBar = MenuBarState.notPaired
     private(set) var clipboardToPhone = MacSwitches.clipboardToPhone
+    private(set) var quietInDnd = MacSwitches.quietInDnd
     private(set) var autoLock = MacSwitches.autoLock
     private(set) var autoLockMinutes = MacSwitches.autoLockMinutes
     @ObservationIgnored let canLockScreen = ScreenLock.available
@@ -18,6 +19,7 @@ final class BridgeController {
     @ObservationIgnored let icons: IconCache
     @ObservationIgnored private let screen: ScreenObserver
     @ObservationIgnored private let clipboard: ClipboardPublisher
+    @ObservationIgnored private let mirror: NotificationMirror
     @ObservationIgnored private let router: NotificationRouter
     // One stream keeps the server's pairing calls in the order they were made: a start and a dismiss
     // in separate tasks could reach the server swapped.
@@ -43,7 +45,7 @@ final class BridgeController {
         let (sessions, sessionContinuation) = AsyncStream.makeStream(of: SessionEvent.self)
         let (clips, clipContinuation) = AsyncStream.makeStream(of: IncomingClip.self)
         let mirror = NotificationMirror(
-            icons: icons, clicks: clicks, report: { reportContinuation.yield($0) },
+            icons: icons, clicks: clicks, quietInDnd: MacSwitches.quietInDnd, report: { reportContinuation.yield($0) },
             outbound: { await slot.server?.deliver($0) ?? .noSession }
         )
         let screen = ScreenObserver()
@@ -81,6 +83,7 @@ final class BridgeController {
         self.icons = icons
         self.screen = screen
         self.clipboard = clipboard
+        self.mirror = mirror
         router = NotificationRouter(mirror: mirror, clicks: clicks)
         let (commands, commandContinuation) = AsyncStream.makeStream(of: PairingCommand.self)
         pairingCommands = commandContinuation
@@ -171,6 +174,12 @@ final class BridgeController {
         clipboardToPhone = on
         MacSwitches.save(clipboardToPhone: on)
         clipboard.macSwitch(sendsClips: on)
+    }
+
+    func setQuietInDnd(_ on: Bool) {
+        quietInDnd = on
+        MacSwitches.save(quietInDnd: on)
+        mirror.submit(.quietInDnd(on))
     }
 
     func setAutoLock(_ on: Bool) {
