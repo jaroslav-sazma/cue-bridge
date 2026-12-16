@@ -100,7 +100,10 @@ phone's own identity is new with every pairing, so the copy opens no session.
   of its own for channels in their handshake.
 - **Input.** The first frame on a connection must be `hello`: any other, an unknown type included,
   closes the connection. After `hello` an unknown type is ignored, so a newer phone can add
-  messages; a malformed frame closes the connection.
+  messages; a malformed frame closes the connection. So does a body whose JSON nests more than 64
+  levels, the outermost counted, and a Bluetooth signal nested that deep is dropped: one pass over
+  the bytes finds the depth before the system's parser sees them, so a hostile frame, also one that
+  comes unauthenticated during pairing, cannot exhaust the parser's stack.
 - **Clipboard.** The Mac reads its pasteboard only while its own **Send Clipboard to Phone** is on
   (it is until the user turns it off), the phone's last `hello` took clips, a way to the phone is up
   and the Mac is awake and unlocked. A copy made while **Send Clipboard to Phone** was off stays on

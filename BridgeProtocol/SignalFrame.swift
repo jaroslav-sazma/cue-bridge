@@ -208,21 +208,24 @@ nonisolated enum SignalInterpretation: Equatable, Sendable {
 
 nonisolated extension Signal {
     static func interpret(type: UInt8, plaintext: Data, direction: SignalDirection) -> SignalInterpretation {
-        let json = JSONDecoder()
+        func decode<T: Decodable>(_ shape: T.Type) throws -> T {
+            guard JsonNesting.isWithinLimit(plaintext) else { throw TcpFrameError.malformed("nesting") }
+            return try JSONDecoder().decode(shape, from: plaintext)
+        }
         let signal: Signal
         do {
             switch type {
             case 1, 2, 11:
-                let hash = try json.decode(Plain.Key.self, from: plaintext).k
+                let hash = try decode(Plain.Key.self).k
                 guard isKeyHash(hash) else { return .invalid }
                 signal = type == 1 ? .notifPosted(keyHash: hash) : type == 2
                     ? .notifRemoved(keyHash: hash) : .replyOk(keyHash: hash)
             case 3:
-                let dismiss = try json.decode(Plain.Dismiss.self, from: plaintext)
+                let dismiss = try decode(Plain.Dismiss.self)
                 guard isKeyHash(dismiss.k) else { return .invalid }
                 signal = .dismiss(keyHash: dismiss.k, revision: dismiss.r)
             case 4:
-                let reply = try json.decode(Plain.Reply.self, from: plaintext)
+                let reply = try decode(Plain.Reply.self)
                 guard isKeyHash(reply.k) else { return .invalid }
                 switch (reply.t, reply.tcp == true) {
                 case (let text?, false): signal = .reply(keyHash: reply.k, text: text)
@@ -230,10 +233,10 @@ nonisolated extension Signal {
                 default: return .invalid
                 }
             case 5:
-                let clip = try json.decode(Plain.Clipboard.self, from: plaintext)
+                let clip = try decode(Plain.Clipboard.self)
                 signal = .clipboardSmall(text: clip.t, sensitive: clip.s, ageMs: clip.a)
             case 7, 9, 10, 13:
-                _ = try json.decode(Plain.Empty.self, from: plaintext)
+                _ = try decode(Plain.Empty.self)
                 signal = switch type {
                 case 7: .syncRequest
                 case 9: .ping
@@ -241,9 +244,9 @@ nonisolated extension Signal {
                 default: .lock
                 }
             case 12:
-                signal = .lockState(locked: try json.decode(Plain.LockState.self, from: plaintext).l)
+                signal = .lockState(locked: try decode(Plain.LockState.self).l)
             case 8:
-                let error = try json.decode(Plain.ReplyError.self, from: plaintext)
+                let error = try decode(Plain.ReplyError.self)
                 guard isKeyHash(error.k) else { return .invalid }
                 signal = .replyError(keyHash: error.k, reason: error.r)
             default:

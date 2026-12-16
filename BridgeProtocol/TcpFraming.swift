@@ -43,6 +43,7 @@ nonisolated struct TcpFrameDecoder {
         guard buffer.count >= 4 + length else { return nil }
         let body = buffer.subdata(in: buffer.startIndex + 4 ..< buffer.startIndex + 4 + length)
         guard String(validating: body, as: UTF8.self) != nil else { throw .malformed("body is not UTF-8") }
+        guard JsonNesting.isWithinLimit(body) else { throw .malformed("nesting") }
         let envelope: Envelope
         do {
             envelope = try JSONDecoder().decode(Envelope.self, from: body)

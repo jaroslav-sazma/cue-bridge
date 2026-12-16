@@ -5,6 +5,7 @@ nonisolated enum BridgeProtocol {
     static let version = 1
     static let maxBodyBytes = 1_048_576
     static let maxBinaryBytes = 1_048_576
+    static let maxNesting = 64
     static let bonjourType = "_cuebridge._tcp"
     static let gattService = "e8f0e1fc-e5f4-40ba-a53f-87911835c3bb"
     static let gattDoorbell = "0978ea53-a36b-43a4-a38d-5a26bc34b549"
@@ -81,6 +82,43 @@ nonisolated extension Data {
         let start = startIndex + offset
         return UInt32(self[start]) << 24 | UInt32(self[start + 1]) << 16
             | UInt32(self[start + 2]) << 8 | UInt32(self[start + 3])
+    }
+}
+
+// Foundation's parser recurses per level and stops only far deeper, so a hostile frame could
+// exhaust the stack before it fails. One iterative pass instead: the root counts as level 1, as on
+// the phone, and brackets inside strings, escaped quotes included, do not count.
+nonisolated enum JsonNesting {
+    static func isWithinLimit(_ body: Data) -> Bool {
+        body.withUnsafeBytes { bytes in
+            var depth = 0
+            var inString = false
+            var escaped = false
+            for byte in bytes {
+                if inString {
+                    if escaped {
+                        escaped = false
+                    } else if byte == UInt8(ascii: "\\") {
+                        escaped = true
+                    } else if byte == UInt8(ascii: "\"") {
+                        inString = false
+                    }
+                    continue
+                }
+                switch byte {
+                case UInt8(ascii: "\""):
+                    inString = true
+                case UInt8(ascii: "["), UInt8(ascii: "{"):
+                    depth += 1
+                    if depth > BridgeProtocol.maxNesting { return false }
+                case UInt8(ascii: "]"), UInt8(ascii: "}"):
+                    depth -= 1
+                default:
+                    break
+                }
+            }
+            return true
+        }
     }
 }
 
