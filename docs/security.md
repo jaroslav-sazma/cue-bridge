@@ -4,8 +4,8 @@ What Cue: Relay & Reply, the Mac half of the bridge, stores, how it is signed, h
 to trust, and the risks that remain, seen from the Mac. The protocol itself — pairing, TLS pinning,
 the frame and record crypto, the replay window, what crosses in each direction — is specified in the
 launcher repository's [`docs/bridge-protocol.md`][protocol]. That repository's
-[`docs/security-audit.md`][audit] is the full audit: its section 12 reviews the protocol and the
-phone's half and points here for the Mac's own. This file repeats neither.
+[`docs/security.md`][review], the maintainer's own review, covers the protocol and the phone's half
+under *Mac bridge* and points here for the Mac's own. This file repeats neither.
 
 ## What the Mac stores
 
@@ -196,4 +196,4 @@ notifications through it. Release builds compile the server out.
   store as well. Debug builds stay ad hoc, so the keychain asks again after every Debug rebuild.
 
 [protocol]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/bridge-protocol.md
-[audit]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/security-audit.md
+[review]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/security.md#mac-bridge

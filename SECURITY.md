@@ -29,11 +29,12 @@ Where to read more:
 - the protocol — pairing, certificate pinning, the frame and record crypto, the replay window and
   what crosses in each direction — is specified in the launcher's
   [`docs/bridge-protocol.md`][protocol];
-- the threat model of the bridge as a whole is in the launcher's [`SECURITY.md`][threat-model], and
-  the review of the protocol and the phone's half in its [`docs/security-audit.md`][audit];
+- the security model of the bridge as a whole — the phone's half, its mechanisms and the risks it
+  accepts — is reviewed in the launcher's [`docs/security.md`][review] and summed up in its
+  [`SECURITY.md`][launcher-policy];
 - the Mac's own side — what it stores, how it is signed, whom it trusts and the risks that remain —
   is in this repository's [`docs/security.md`](docs/security.md).
 
 [protocol]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/bridge-protocol.md
-[threat-model]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/SECURITY.md
-[audit]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/security-audit.md
+[review]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/docs/security.md#mac-bridge
+[launcher-policy]: https://github.com/jaroslav-sazma/cue-launcher/blob/main/SECURITY.md

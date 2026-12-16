@@ -67,8 +67,8 @@ the app shows; the launcher's README covers the phone's side, and the two link t
 debugging, signing, the release and the repository layout. `PRIVACY.md` is the privacy policy.
 `SECURITY.md` says how to report a vulnerability and points to the threat model. `docs/security.md`
 is what the Mac stores, how it is signed, whom it trusts and what risk remains, current state only,
-never how it got there; the launcher's `SECURITY.md` and `docs/security-audit.md` point there for
-the Mac's side. The protocol is never restated here.
+never how it got there; the launcher's `SECURITY.md` and `docs/security.md` point there for the
+Mac's side. The protocol is never restated here.
 
 **Every change ends with a review of these docs**, in this order:
 1. Does the change touch something one of them already describes? Then update that passage — a
