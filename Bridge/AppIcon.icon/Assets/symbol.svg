@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="80 56 864 864">
+  <g transform="translate(-102.36 -97.60) scale(1.200)">
+    <circle fill="#3A6496" cx="693.87" cy="434.43" r="36.72"/>
+    <circle fill="#3A6496" cx="693.87" cy="541.57" r="36.72"/>
+  </g>
+  <g transform="translate(37.39 34.16) scale(0.930)">
+    <path fill="#3A6496" d="M450 408H586A36 36 0 0 1 622 444V516A36 36 0 0 1 586 552H532L468 604V552H450A36 36 0 0 1 414 516V444A36 36 0 0 1 450 408Z"/>
+  </g>
+</svg>
